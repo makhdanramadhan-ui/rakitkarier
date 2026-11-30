@@ -24,13 +24,18 @@ const ERROR_MESSAGES: Partial<Record<string, string>> = {
 };
 
 function renderInline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
-      <strong key={index}>{part.slice(2, -2)}</strong>
-    ) : (
-      <Fragment key={index}>{part}</Fragment>
-    ),
-  );
+  return text
+    .replace(/`+/g, '')
+    .split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g)
+    .map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        return <em key={index}>{part.slice(1, -1)}</em>;
+      }
+      return <Fragment key={index}>{part}</Fragment>;
+    });
 }
 
 function FormattedReply({ text }: { text: string }) {
@@ -61,7 +66,7 @@ function FormattedReply({ text }: { text: string }) {
       continue;
     }
     flushList();
-    if (!line) continue;
+    if (!line || /^(-{3,}|\*{3,}|_{3,}|`{3}.*)$/.test(line)) continue;
     const heading = line.match(/^#{1,6}\s+(.*)$/);
     blocks.push(
       heading ? (
