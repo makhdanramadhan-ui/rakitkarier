@@ -10,6 +10,7 @@ import { LoadingState, NoticeBanner } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/forms';
 import type { SessionInfo } from '@/components/ui/navigation';
 import type { CvDocument } from '@/lib/contracts';
+import { CvChatPanel } from '../_components/cv-chat-panel';
 import { CvPreview } from '../_components/cv-preview';
 import { CvSectionForm } from '../_components/cv-section-form';
 import { CvSectionReorder } from '../_components/cv-section-reorder';
@@ -631,6 +632,8 @@ function CvEditorInner({
           </div>
         </div>
       </div>
+
+      <CvChatPanel content={content} />
 
       {pendingAction ? (
         <div

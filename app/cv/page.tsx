@@ -428,7 +428,7 @@ export default function CvPage() {
       <PageBanner
         kicker="Studio &amp; Dokumen"
         title="Studio CV Standar ATS"
-        subtitle="Rancang, kelola, dan ekspor CV 1 kolom rapi yang ramah sistem ATS serta impor berkas lama langsung di browser tanpa AI eksternal."
+        subtitle="Rancang, kelola, dan ekspor CV 1 kolom rapi yang ramah sistem ATS, impor berkas lama, lalu konsultasikan isinya dengan Konsultan CV."
         tone="sand"
         imageSrc="/images/banner-cv-vector.svg"
         actions={

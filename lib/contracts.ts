@@ -184,3 +184,10 @@ export type AuthMeData = {
   auth_mode: 'cookie' | 'bearer';
   has_profile: boolean;
 };
+
+export const CV_CHAT_MAX_MESSAGES = 12;
+export const CV_CHAT_MAX_MESSAGE_CHARS = 2000;
+
+export type CvChatMessage = { role: 'user' | 'assistant'; content: string };
+
+export type CvChatReply = { reply: string };
