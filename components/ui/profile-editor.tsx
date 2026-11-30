@@ -544,7 +544,9 @@ export function ProfileEditorForm({
     const savedInput = recordToProfileInput(res.data);
     setDraft(savedInput);
     setBaseline(savedInput);
-    setSuccessMsg('Profil dan preferensi berhasil disimpan ke basis data.');
+    if (mode !== 'onboarding') {
+      setSuccessMsg('Profil dan preferensi berhasil disimpan ke basis data.');
+    }
     if (onSaved) {
       onSaved(res.data);
     }
