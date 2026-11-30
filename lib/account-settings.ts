@@ -63,16 +63,25 @@ export function isGoogleOnlyUser(user: User): boolean {
   return provider === 'google';
 }
 
-export async function hasPasswordAmr(supabase: SupabaseClient): Promise<boolean> {
+const EMAIL_AUTH_METHODS: Record<string, true> = {
+  password: true,
+  otp: true,
+  magiclink: true,
+  'email/signup': true,
+  email_change: true,
+  recovery: true,
+  invite: true,
+};
+
+export async function hasEmailAuthAmr(supabase: SupabaseClient): Promise<boolean> {
   const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (error || !data) {
     throw new ApiError(401, 'unauthorized', 'Sesi tidak valid atau kedaluwarsa.');
   }
   const methods = data.currentAuthenticationMethods ?? [];
-  return methods.some((entry) => {
-    if (typeof entry === 'string') return entry === 'password';
-    return entry.method === 'password';
-  });
+  return methods.some(
+    (entry) => EMAIL_AUTH_METHODS[typeof entry === 'string' ? entry : entry.method] === true,
+  );
 }
 
 export async function assertCanManageCredentials(user: User, supabase: SupabaseClient): Promise<void> {
@@ -86,8 +95,8 @@ export async function assertCanManageCredentials(user: User, supabase: SupabaseC
   if (!user.email_confirmed_at) {
     throw new ApiError(403, 'email_not_confirmed', 'Email belum diverifikasi.');
   }
-  const passwordAmr = await hasPasswordAmr(supabase);
-  if (!passwordAmr) {
+  const emailAmr = await hasEmailAuthAmr(supabase);
+  if (!emailAmr) {
     throw new ApiError(
       403,
       'credentials_managed_by_google',
