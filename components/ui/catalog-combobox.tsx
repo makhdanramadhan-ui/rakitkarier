@@ -45,6 +45,14 @@ function highlightMatch(text: string, query: string) {
   );
 }
 
+function findExactSuggestionIndex(suggestions: CatalogSuggestion[], query: string): number {
+  const lower = query.trim().toLowerCase();
+  if (!lower) return -1;
+  return suggestions.findIndex(
+    (item) => item.name.toLowerCase() === lower || item.id.toLowerCase() === lower,
+  );
+}
+
 export function CatalogComboboxInput({
   id,
   label,
@@ -95,6 +103,11 @@ export function CatalogComboboxInput({
       setActiveIndex(-1);
       return;
     }
+    if (!open) {
+      requestIdRef.current += 1;
+      setLoading(false);
+      return;
+    }
     if (type !== 'countries' && (query.length < 1 || query.length > 50)) {
       requestIdRef.current += 1;
       setSuggestions([]);
@@ -135,9 +148,9 @@ export function CatalogComboboxInput({
     }, 200);
 
     return () => window.clearTimeout(timer);
-  }, [inputValue, type, country, disabled, multiple, values.length, maxItems]);
+  }, [open, inputValue, type, country, disabled, multiple, values.length, maxItems]);
 
-  function commitValue(rawValue: string) {
+  function commitValue(rawValue: string, shouldFocus = true) {
     const value = rawValue.replace(/\s+/g, ' ').trim();
     if (!value) return;
     setLocalError(null);
@@ -161,14 +174,14 @@ export function CatalogComboboxInput({
     setHasFetched(false);
     requestIdRef.current += 1;
     closeList();
-    inputRef.current?.focus();
+    if (shouldFocus) inputRef.current?.focus();
   }
 
-  function selectSuggestion(index: number) {
+  function selectSuggestion(index: number, shouldFocus = true) {
     const suggestion = suggestions[index];
     if (!suggestion) return;
     const value = type === 'countries' ? suggestion.id : suggestion.name;
-    commitValue(value);
+    commitValue(value, shouldFocus);
   }
 
   function removeValue(index: number) {
@@ -217,6 +230,15 @@ export function CatalogComboboxInput({
       }
       if (allowCustom && query.length > 0) {
         commitValue(query);
+        return;
+      }
+      if (
+        !loading &&
+        suggestions.length > 0 &&
+        (query.length > 0 || type === 'countries')
+      ) {
+        const exactIdx = findExactSuggestionIndex(suggestions, query);
+        selectSuggestion(exactIdx >= 0 ? exactIdx : 0);
         return;
       }
       if (loading || !hasFetched || query.length === 0) return;
@@ -294,9 +316,22 @@ export function CatalogComboboxInput({
               if (blurTimeoutRef.current) window.clearTimeout(blurTimeoutRef.current);
               if (!disabled) setOpen(true);
             }}
+            onClick={() => {
+              if (blurTimeoutRef.current) window.clearTimeout(blurTimeoutRef.current);
+              if (!disabled && !open) setOpen(true);
+            }}
             onBlur={() => {
               blurTimeoutRef.current = window.setTimeout(() => {
-                if (!inputValue.trim()) setLocalError(null);
+                const trimmed = inputValue.trim();
+                if (!trimmed) {
+                  setLocalError(null);
+                } else if (type === 'countries' && suggestions.length > 0) {
+                  const exactIdx = findExactSuggestionIndex(suggestions, trimmed);
+                  if (exactIdx >= 0) {
+                    selectSuggestion(exactIdx, false);
+                    return;
+                  }
+                }
                 closeList();
               }, 120);
             }}

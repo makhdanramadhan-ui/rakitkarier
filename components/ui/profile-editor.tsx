@@ -629,23 +629,25 @@ export function ProfileEditorForm({
             label="Negara"
             type="countries"
             values={draft.preferences.country ? [draft.preferences.country] : []}
-            onChange={(next) =>
+            onChange={(next) => {
+              const code = next[0] ?? '';
+              if (code === draft.preferences.country) return;
+              const kept = draft.preferences.locations.filter((location) => location === 'Remote');
+              const dropped = draft.preferences.locations.length - kept.length;
+              setCountryNotice(
+                dropped > 0
+                  ? `${dropped} lokasi dihapus karena tidak sesuai negara baru. Remote tetap dipertahankan.`
+                  : null,
+              );
               setDraft((current) => {
-                const code = next[0] ?? '';
                 if (code === current.preferences.country) return current;
-                const kept = current.preferences.locations.filter((location) => location === 'Remote');
-                const dropped = current.preferences.locations.length - kept.length;
-                setCountryNotice(
-                  dropped > 0
-                    ? `${dropped} lokasi dihapus karena tidak sesuai negara baru. Remote tetap dipertahankan.`
-                    : null,
-                );
+                const nextKept = current.preferences.locations.filter((location) => location === 'Remote');
                 return {
                   ...current,
-                  preferences: { ...current.preferences, country: code, locations: kept },
+                  preferences: { ...current.preferences, country: code, locations: nextKept },
                 };
-              })
-            }
+              });
+            }}
             labelForValue={(code) => findCountry(code)?.name ?? code}
             hint="Pilih negara dari daftar. Indonesia adalah saran pertama."
             multiple={false}
