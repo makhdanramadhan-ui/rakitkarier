@@ -757,5 +757,17 @@ function testIrrelevantMarketingJobRejected(): void {
   assert.equal(jktSelection.counts.nearby, 1, 'Kota Tangerang tetap harus lolos sebagai nearby Jabodetabek');
   assert.equal(jktSelection.tiers.get('tng-devops'), 'nearby');
   console.log('PASS 14: Lowongan Jabodetabek (Kota Tangerang) tidak terbuang saat lowongan Jakarta >= 6');
+
+  // ---------------------------------------------------------------------------
+  // 15. Lokasi "Indonesia, Jakarta" dan "Indonesia, Gambir" tidak kalah panjang dengan "Indonesia"
+  // ---------------------------------------------------------------------------
+  const jakselPrefs = { country: 'ID', locations: ['Bogor', 'Jakarta Selatan', 'Yogyakarta'], work_modes: [] };
+  const edtsJakarta = { id: 'edts-jkt', work_mode: 'onsite' as const, location: 'Indonesia, Jakarta' };
+  const thalesGambir = { id: 'thales-gmb', work_mode: 'onsite' as const, location: 'Indonesia, Gambir' };
+  const edtsSelection = selectLocationEligibleJobs([edtsJakarta, thalesGambir], jakselPrefs);
+  assert.equal(edtsSelection.jobs.length, 2, 'Indonesia, Jakarta dan Indonesia, Gambir harus lolos untuk preferensi Jakarta Selatan');
+  assert.equal(edtsSelection.tiers.get('edts-jkt'), 'exact');
+  assert.equal(edtsSelection.tiers.get('thales-gmb'), 'nearby');
+  console.log('PASS 15: Lokasi "Indonesia, Jakarta" & "Indonesia, Gambir" tidak tertimpa entri negara Indonesia');
 }
 main();

@@ -72,21 +72,31 @@ function normalizeText(value: string): string {
 function matchEntry(text: string): LocationEntry | null {
   const normalized = normalizeText(text);
   if (!normalized) return null;
-  let best: LocationEntry | null = null;
-  let bestLength = 0;
+  let bestSpecific: LocationEntry | null = null;
+  let bestSpecificLength = 0;
+  let bestCountry: LocationEntry | null = null;
+  let bestCountryLength = 0;
+
   for (const entry of LOCATIONS) {
     if (entry.country === '*') continue;
+    const isCountryEntry = entry.type === 'country';
     for (const candidate of [entry.name, ...entry.aliases]) {
       const key = normalizeText(candidate);
-      if (key.length < 3 || key.length <= bestLength) continue;
+      const currentBestLen = isCountryEntry ? bestCountryLength : bestSpecificLength;
+      if (key.length < 3 || key.length <= currentBestLen) continue;
       const pattern = new RegExp(`(^|[^\\p{L}\\p{N}])${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu');
       if (pattern.test(normalized)) {
-        best = entry;
-        bestLength = key.length;
+        if (isCountryEntry) {
+          bestCountry = entry;
+          bestCountryLength = key.length;
+        } else {
+          bestSpecific = entry;
+          bestSpecificLength = key.length;
+        }
       }
     }
   }
-  return best;
+  return bestSpecific ?? bestCountry;
 }
 
 function matchCountryCode(text: string): string | null {
