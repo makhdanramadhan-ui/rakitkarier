@@ -70,7 +70,7 @@ async function fetchJson(url: string, timeoutMs = 15000): Promise<unknown> {
   try {
     const resp = await fetch(url, {
       headers: {
-        'User-Agent': 'SeventX-JobPlatform-Ingest/1.0',
+        'User-Agent': 'RakitKarier-Ingest/1.0',
         Accept: 'application/json',
       },
       signal: controller.signal,

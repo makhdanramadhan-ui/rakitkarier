@@ -89,7 +89,7 @@ function dataOf(response: CheckResponse, label: string): JsonRecord {
   return objectAt(objectAt(response.json, label).data, `${label} data`);
 }
 
-const explicitBase = process.env.SEVENT_BASE_URL;
+const explicitBase = process.env.RAKITKARIER_BASE_URL;
 const port = process.env.INTEGRATION_PORT ?? '3418';
 const base = new URL(explicitBase ?? `http://127.0.0.1:${port}`);
 const origin = base.origin;
@@ -97,9 +97,9 @@ const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').replace(/\/+$/,
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
 const password =
-  process.env.SEVENT_TEST_PASSWORD ?? `Check-${randomBytes(12).toString('base64url')}`;
-const emailA = process.env.SEVENT_TEST_EMAIL_A ?? '';
-const emailB = process.env.SEVENT_TEST_EMAIL_B ?? '';
+  process.env.RAKITKARIER_TEST_PASSWORD ?? `Check-${randomBytes(12).toString('base64url')}`;
+const emailA = process.env.RAKITKARIER_TEST_EMAIL_A ?? '';
+const emailB = process.env.RAKITKARIER_TEST_EMAIL_B ?? '';
 
 if (!supabaseUrl || !anonKey) {
   console.error('UNTESTED: NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY wajib diisi.');
@@ -107,7 +107,7 @@ if (!supabaseUrl || !anonKey) {
 }
 if (!serviceKey && (!emailA || !emailB)) {
   console.error(
-    'UNTESTED: isi SUPABASE_SERVICE_ROLE_KEY atau SEVENT_TEST_EMAIL_A, SEVENT_TEST_EMAIL_B, SEVENT_TEST_PASSWORD.',
+    'UNTESTED: isi SUPABASE_SERVICE_ROLE_KEY atau RAKITKARIER_TEST_EMAIL_A, RAKITKARIER_TEST_EMAIL_B, RAKITKARIER_TEST_PASSWORD.',
   );
   process.exit(2);
 }
@@ -237,7 +237,7 @@ async function anonFetch(
 
 async function createUser(label: string): Promise<TestUser | null> {
   if (!serviceKey) return null;
-  const email = `sevent-check-${label}-${Date.now()}-${randomBytes(4).toString('hex')}@example.com`;
+  const email = `rakitkarier-check-${label}-${Date.now()}-${randomBytes(4).toString('hex')}@example.com`;
   const created = objectAt(
     await adminFetch('/auth/v1/admin/users', {
       body: {
@@ -281,14 +281,14 @@ async function expectError(
 function buildPayload(sourceJobId: string, fetchedAt: string, title = 'Backend Engineer Uji'): IngestPayload {
   return {
     source: {
-      name: 'sevent-check',
+      name: 'rakitkarier-check',
       job_id: sourceJobId,
       url: 'https://example.com/lowongan-uji',
       fetched_at: fetchedAt,
     },
     job: {
       title,
-      company: 'SEVENT Check',
+      company: 'RakitKarier Check',
       location: 'Jakarta',
       work_mode: 'hybrid',
       employment_type: 'full_time',
@@ -320,7 +320,7 @@ async function ingestJob(): Promise<IngestReference | null> {
     'sumber',
   );
   assert.equal(source.length, 1, 'satu sumber harus tersimpan');
-  assert.equal(objectAt(source[0], 'sumber').source_name, 'sevent-check', 'provenance sumber');
+  assert.equal(objectAt(source[0], 'sumber').source_name, 'rakitkarier-check', 'provenance sumber');
   console.log(`PASS ingest_job idempoten -> ${jobId}`);
   return { jobId, sourceJobId, fetchedAt };
 }
@@ -337,7 +337,7 @@ async function checkConcurrency(): Promise<IngestReference | null> {
   createdJobIds.push(jobId);
   const sources = arrayAt(
     await adminFetch(
-      `/rest/v1/job_sources?select=job_id,source_job_id&source_name=eq.sevent-check&source_job_id=eq.${sourceJobId}`,
+      `/rest/v1/job_sources?select=job_id,source_job_id&source_name=eq.rakitkarier-check&source_job_id=eq.${sourceJobId}`,
     ),
     'sumber konkuren',
   );
@@ -359,7 +359,7 @@ async function checkStale(reference: IngestReference | null): Promise<void> {
   assert.equal(objectAt(jobs[0], 'jobs usang').title, 'Backend Engineer Uji', 'payload usang tidak boleh menimpa judul baru');
   const sources = arrayAt(
     await adminFetch(
-      `/rest/v1/job_sources?select=fetched_at&source_name=eq.sevent-check&source_job_id=eq.${reference.sourceJobId}`,
+      `/rest/v1/job_sources?select=fetched_at&source_name=eq.rakitkarier-check&source_job_id=eq.${reference.sourceJobId}`,
     ),
     'sumber usang',
   );
@@ -392,7 +392,7 @@ async function checkCrossSourceStale(reference: IngestReference | null): Promise
   );
   const sources = arrayAt(
     await adminFetch(
-      `/rest/v1/job_sources?select=job_id&source_name=eq.sevent-check&source_job_id=eq.${sourceJobId}`,
+      `/rest/v1/job_sources?select=job_id&source_name=eq.rakitkarier-check&source_job_id=eq.${sourceJobId}`,
     ),
     'sumber baru',
   );

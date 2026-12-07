@@ -1,5 +1,5 @@
 """
-Deduplikasi konservatif untuk pipeline lowongan kerja SEVENT X.
+Deduplikasi konservatif untuk pipeline lowongan kerja RakitKarier.
 
 Prinsip:
 1. Idempotensi per sumber dijaga oleh pasangan (source.name, source.job_id).

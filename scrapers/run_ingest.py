@@ -1,5 +1,5 @@
 """
-CLI utama untuk menjalankan pipeline akuisisi & ingest lowongan kerja SEVENT X (Anggota 3).
+CLI utama untuk menjalankan pipeline akuisisi & ingest lowongan kerja RakitKarier (Anggota 3).
 
 Sumber Aktif pada Mode Live / Online:
 1. linkedin_guest (Pencarian halaman publik LinkedIn berdasarkan tag pekerjaan di Indonesia)
@@ -653,7 +653,7 @@ def trigger_match_notify_after_ingest(ingested_count: int) -> Dict[str, Any]:
 
 def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Pipeline akuisisi, normalisasi, deduplikasi, dan ingest lowongan kerja SEVENT X"
+        description="Pipeline akuisisi, normalisasi, deduplikasi, dan ingest lowongan kerja RakitKarier"
     )
     parser.add_argument(
         "--dry-run",

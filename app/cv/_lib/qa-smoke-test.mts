@@ -17,7 +17,7 @@ import { getSampleAtsCvContent } from './cv-defaults';
 import type { CvContent } from './types';
 
 console.log('====================================================');
-console.log('  SEVENT X - QA VERIFICATION SUITE (MODUL CV & QA)  ');
+console.log('  RAKITKARIER - QA VERIFICATION SUITE (MODUL CV & QA)  ');
 console.log('====================================================\n');
 
 let passedTests = 0;

@@ -58,7 +58,7 @@ export function notifyAuthChanged(): void {
   inflightSessionPromise = null;
   cachedSession = null;
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new Event('seventx:auth-changed'));
+    window.dispatchEvent(new Event('rakitkarier:auth-changed'));
   }
 }
 
@@ -93,8 +93,8 @@ export function useAuthSession() {
     const handler = () => {
       void loadSession();
     };
-    window.addEventListener('seventx:auth-changed', handler);
-    return () => window.removeEventListener('seventx:auth-changed', handler);
+    window.addEventListener('rakitkarier:auth-changed', handler);
+    return () => window.removeEventListener('rakitkarier:auth-changed', handler);
   }, [loadSession]);
 
   return { session, loading };
@@ -260,7 +260,7 @@ export function SiteHeader() {
   }
 
   async function handleLogout() {
-    const guardEvent = new CustomEvent<{ proceed: () => void }>('seventx:before-logout', {
+    const guardEvent = new CustomEvent<{ proceed: () => void }>('rakitkarier:before-logout', {
       cancelable: true,
       detail: {
         proceed: () => {

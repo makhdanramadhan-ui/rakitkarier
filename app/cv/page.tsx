@@ -16,7 +16,7 @@ import { createDefaultCvContent, getSampleAtsCvContent } from './_lib/cv-default
 import { getPresetDefinition } from './_lib/presets';
 import './cv-styles.css';
 
-const LOCAL_STORAGE_KEY = 'seventx_demo_cv_documents';
+const LOCAL_STORAGE_KEY = 'rakitkarier_demo_cv_documents';
 
 function getDemoDocuments(): CvDocument[] {
   if (typeof window === 'undefined') return [];

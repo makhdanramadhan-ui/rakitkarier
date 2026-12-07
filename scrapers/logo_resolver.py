@@ -16,7 +16,7 @@ except ImportError:  # pragma: no cover - optional fallback environment
 
 from .normalizer import is_placeholder_logo_url
 
-RESOLVER_USER_AGENT = "SeventX-JobPlatform-Ingest/1.0 (https://rakitkarier.vercel.app)"
+RESOLVER_USER_AGENT = "RakitKarier-Ingest/1.0 (https://rakitkarier.vercel.app)"
 DEFAULT_TIMEOUT_SECONDS = 4.0
 
 STRIP_SUBDOMAINS = ("www.", "jobs.", "careers.", "career.", "apply.")

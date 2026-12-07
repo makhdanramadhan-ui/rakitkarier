@@ -244,7 +244,7 @@ export async function parsePdfFile(file: File): Promise<PdfParseResult> {
             isScanned: true,
             error: 'Dokumen PDF terdeteksi sebagai hasil pemindaian (scan) gambar.',
             details:
-              'Tidak ditemukan lapisan teks digital di dalam dokumen ini. Platform SEVENT X saat ini hanya mendukung ekstraksi PDF berbasis teks asli (bukan foto/scan).',
+              'Tidak ditemukan lapisan teks digital di dalam dokumen ini. RakitKarier saat ini hanya mendukung ekstraksi PDF berbasis teks asli (bukan foto/scan).',
           };
         }
 

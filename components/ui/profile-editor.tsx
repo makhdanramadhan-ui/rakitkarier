@@ -462,13 +462,13 @@ export function ProfileEditorForm({
     window.addEventListener('beforeunload', handleBeforeUnload);
     window.addEventListener('popstate', handlePopState);
     document.addEventListener('click', handleDocumentClick, true);
-    window.addEventListener('seventx:before-logout', handleBeforeLogout);
+    window.addEventListener('rakitkarier:before-logout', handleBeforeLogout);
 
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('popstate', handlePopState);
       document.removeEventListener('click', handleDocumentClick, true);
-      window.removeEventListener('seventx:before-logout', handleBeforeLogout);
+      window.removeEventListener('rakitkarier:before-logout', handleBeforeLogout);
     };
   }, [warnOnUnsavedChanges]);
 
@@ -1435,7 +1435,7 @@ export function ProfileEditorForm({
                         <TextInput
                           id={`ach-issuer-${idx}`}
                           maxLength={200}
-                          placeholder="Contoh: SEVENT X"
+                          placeholder="Contoh: Dicoding Indonesia"
                           value={ach.issuer ?? ''}
                           onChange={(e) => {
                             const next = [...draft.achievements];

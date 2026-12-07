@@ -1,6 +1,6 @@
 import { isPlaceholderLogoUrl, type IngestPayload } from './normalize';
 
-const RESOLVER_USER_AGENT = 'SeventX-JobPlatform-Ingest/1.0 (https://rakitkarier.vercel.app)';
+const RESOLVER_USER_AGENT = 'RakitKarier-Ingest/1.0 (https://rakitkarier.vercel.app)';
 const DEFAULT_TIMEOUT_MS = 3500;
 const MAX_UNIQUE_COMPANIES_PER_RUN = 12;
 

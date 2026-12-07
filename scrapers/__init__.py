@@ -1,4 +1,4 @@
 """
 Paket pipeline akuisisi data lowongan, normalisasi, deduplikasi konservatif,
-dan penulisan melalui RPC Supabase ingest_job(jsonb) — Anggota 3 SEVENT X.
+dan penulisan melalui RPC Supabase ingest_job(jsonb) — RakitKarier.
 """

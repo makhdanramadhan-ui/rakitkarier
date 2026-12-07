@@ -1,5 +1,5 @@
 """
-Konektor sumber lowongan kerja SEVENT X (Anggota 3).
+Konektor sumber lowongan kerja RakitKarier (Anggota 3).
 
 Sumber Aktif untuk Live Ingest:
 1. LinkedIn Public Guest Jobs (linkedin_guest) - Pencarian berdasarkan tag/keyword pekerjaan di Indonesia
@@ -35,7 +35,7 @@ from .normalizer import (
     strip_html,
 )
 
-USER_AGENT = "SeventX-JobPlatform-Ingest/1.0 (+https://github.com/makhdanramadhan-ui/sevent-x-job-platform)"
+USER_AGENT = "RakitKarier-Ingest/1.0 (+https://github.com/makhdanramadhan-ui/rakitkarier)"
 BROWSER_LIKE_ACCEPT_LANGUAGE = "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7"
 LINKEDIN_TIME_POSTED_RANGE_30D = "r2592000"
 

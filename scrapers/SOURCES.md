@@ -1,6 +1,6 @@
 # Dokumentasi Sumber Data, Bukti Pengambilan Nyata, dan Metode Rekomendasi (Anggota 3)
 
-Dokumen ini mencatat sumber lowongan yang digunakan oleh pipeline akuisisi SEVENT X, bukti pengambilan nyata ke Supabase (`ingest_job`), perilaku pembatasan (*rate-limit* HTTP 429) pada LinkedIn, serta metode rekomendasi berbasis aturan.
+Dokumen ini mencatat sumber lowongan yang digunakan oleh pipeline akuisisi RakitKarier, bukti pengambilan nyata ke Supabase (`ingest_job`), perilaku pembatasan (*rate-limit* HTTP 429) pada LinkedIn, serta metode rekomendasi berbasis aturan.
 
 ---
 

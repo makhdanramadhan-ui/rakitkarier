@@ -1,6 +1,6 @@
 # RakitKarier
 
-Platform web untuk membantu pengguna menemukan lowongan kerja yang relevan dan menyiapkan CV dari pengalaman serta pencapaian mereka. Dikembangkan untuk kompetisi Software Development SEVENT X dengan subtema SDG 8: Decent Work and Economic Growth.
+Platform web untuk membantu pengguna menemukan lowongan kerja yang relevan dan menyiapkan CV dari pengalaman serta pencapaian mereka.
 
 ## Fitur yang direncanakan
 

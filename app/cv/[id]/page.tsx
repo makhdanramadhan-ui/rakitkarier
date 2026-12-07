@@ -21,7 +21,7 @@ import { validateCvPayload } from '../_lib/payload-validator';
 import type { CvContent, CvSectionId } from '../_lib/types';
 import '../cv-styles.css';
 
-const LOCAL_STORAGE_KEY = 'seventx_demo_cv_documents';
+const LOCAL_STORAGE_KEY = 'rakitkarier_demo_cv_documents';
 
 function getDemoDocument(id: string): CvDocument | null {
   if (typeof window === 'undefined') return null;
@@ -269,13 +269,13 @@ function CvEditorInner({
     window.addEventListener('beforeunload', handleBeforeUnload);
     window.addEventListener('popstate', handlePopState);
     document.addEventListener('click', handleDocumentClick, true);
-    window.addEventListener('seventx:before-logout', handleBeforeLogout);
+    window.addEventListener('rakitkarier:before-logout', handleBeforeLogout);
 
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('popstate', handlePopState);
       document.removeEventListener('click', handleDocumentClick, true);
-      window.removeEventListener('seventx:before-logout', handleBeforeLogout);
+      window.removeEventListener('rakitkarier:before-logout', handleBeforeLogout);
     };
   }, []);
 

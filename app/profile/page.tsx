@@ -431,8 +431,8 @@ function ProfileInner({ session: initialSession }: { session: SessionInfo }) {
         if (res.ok) setSession(res.data);
       });
     };
-    window.addEventListener('seventx:auth-changed', handler);
-    return () => window.removeEventListener('seventx:auth-changed', handler);
+    window.addEventListener('rakitkarier:auth-changed', handler);
+    return () => window.removeEventListener('rakitkarier:auth-changed', handler);
   }, []);
 
   async function handleDeleteProfileData() {

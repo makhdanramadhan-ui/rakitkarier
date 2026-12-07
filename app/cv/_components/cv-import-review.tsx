@@ -124,9 +124,9 @@ export function CvImportReview({
           updated_at: now,
         };
         try {
-          const raw = localStorage.getItem('seventx_demo_cv_documents');
+          const raw = localStorage.getItem('rakitkarier_demo_cv_documents');
           const list = raw ? JSON.parse(raw) : [];
-          localStorage.setItem('seventx_demo_cv_documents', JSON.stringify([demoDoc, ...list]));
+          localStorage.setItem('rakitkarier_demo_cv_documents', JSON.stringify([demoDoc, ...list]));
           onSuccess(demoId);
           router.push(`/cv/${demoId}`);
           return;
